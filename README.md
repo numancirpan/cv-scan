@@ -35,6 +35,10 @@ Yayınlandığında bağlantı buraya eklenecektir.
 
 İlan metni otomatik bulunamazsa, ilan açıklamasını fareyle seçip düğmeye tekrar basabilirsiniz.
 
+## Geri bildirim
+
+Bir sorunla karşılaşırsanız veya öneriniz varsa eklenti penceresinin altındaki **"Sorun mu yaşıyorsunuz? Geri bildirim gönderin →"** bağlantısını kullanabilir ya da [geri bildirim formunu](https://forms.gle/B9qwA1Su6qbrGZwH7) doğrudan açabilirsiniz.
+
 ## Gizlilik
 
 Özgeçmişiniz, incelenen ilan ve sorularınız yalnızca Google'ın Gemini API servisine gönderilir. Ücretsiz kullanımda Google bu verileri ürünlerini geliştirmek için kullanabilir. Ayrıntılar: [PRIVACY.md](PRIVACY.md)

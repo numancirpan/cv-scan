@@ -6,7 +6,7 @@ Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 
 $files = @(
   'manifest.json', 'background.js', 'content.js', 'gemini.js', 'popup.html', 'popup.js',
-  'icons/icon16.png', 'icons/icon48.png', 'icons/icon128.png',
+  'icons/icon16.png', 'icons/icon48.png', 'icons/icon128.png', # not make_icons.py: build tool only
   'guide/index.html', 'guide/2.png', 'guide/3.png', 'guide/4.png', 'guide/5.png'
 )
 foreach ($f in $files) { if (-not (Test-Path $f)) { throw "Missing file: $f" } }

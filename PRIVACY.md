@@ -32,4 +32,8 @@ Eklentiyi Chrome'dan kaldırdığınızda tarayıcıda saklanan tüm veriler (AP
 
 ## İletişim
 
-Sorularınız için: https://github.com/numancirpan/cv-scan/issues
+Sorularınız ve geri bildirimleriniz için: https://forms.gle/B9qwA1Su6qbrGZwH7
+
+GitHub kullanıyorsanız: https://github.com/numancirpan/cv-scan/issues
+
+Geri bildirim formu Google Formlar üzerinden çalışır; forma yazdıklarınız ve isteğe bağlı olarak bıraktığınız e-posta adresi yalnızca geliştiriciye iletilir.

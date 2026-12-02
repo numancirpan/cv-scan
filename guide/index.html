@@ -18,8 +18,7 @@
     .glass { border-radius: 20px; border: 1px solid var(--edge); background: rgba(255,255,255,.55);
       backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 8px 32px rgba(40,40,90,.15), inset 0 1px 0 rgba(255,255,255,.8); }
     header { display: flex; align-items: center; gap: 14px; padding: 22px 24px; margin-bottom: 20px; }
-    .logo { width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #fff; font-weight: 700;
-      background: linear-gradient(135deg, var(--a1), var(--a2)); }
+    .logo { width: 44px; height: 44px; flex: none; }
     h1 { margin: 0; font-size: 22px; }
     header p { margin: 2px 0 0; color: var(--muted); }
     .note { padding: 14px 18px; margin-bottom: 20px; border-radius: 16px; background: rgba(18,164,107,.12); color: #0b5e3d; }
@@ -30,7 +29,7 @@
     .step p { margin: 0 0 12px; }
     .tip { padding: 10px 14px; border-radius: 12px; background: rgba(106,92,255,.1); color: #3d3299; font-size: 14px; }
     figure { margin: 0; }
-    img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
+    figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
     figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
     .popup-shot { max-width: 420px; }
     a { color: var(--a1); font-weight: 600; }
@@ -44,7 +43,7 @@
 <body>
 <main>
   <header class="glass">
-    <div class="logo" aria-hidden="true">CV</div>
+    <img class="logo" src="../icons/icon128.png" alt="">
     <div>
       <h1>Gemini API anahtarı nasıl alınır?</h1>
       <p>Yaklaşık 2 dakika sürer. Ücretsizdir.</p>
