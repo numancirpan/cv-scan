@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "CV Scan",
+  "version": "0.1.0",
+  "description": "LinkedIn iş ilanlarını özgeçmişinizle karşılaştırır; uyum puanını, karşılanan ve eksik kalan şartları gösterir.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" } },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [{ "matches": ["https://www.linkedin.com/*"], "js": ["content.js"] }],
+  "permissions": ["storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"]
+}

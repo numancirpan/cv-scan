@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --ink: #1b1f3b; --muted: #5b6080; --edge: rgba(255,255,255,.7); --a1: #6a5cff; --a2: #22b8ff; }
+    * { box-sizing: border-box; }
+    body {
+      width: 340px; margin: 0; padding: 10px; color: var(--ink);
+      font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+      /* glass needs something colorful behind it to blur */
+      background: radial-gradient(circle at 15% 10%, #b9a8ff 0, transparent 45%),
+                  radial-gradient(circle at 90% 30%, #8fe3ff 0, transparent 45%),
+                  radial-gradient(circle at 40% 95%, #ffc2e2 0, transparent 50%), #e9ecff;
+    }
+    .card {
+      padding: 18px; border-radius: 18px; border: 1px solid var(--edge);
+      background: rgba(255,255,255,.55); backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: 0 8px 32px rgba(40,40,90,.18), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 16px; }
+    .logo { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 700;
+      background: linear-gradient(135deg, var(--a1), var(--a2)); }
+    .label { display: block; font-weight: 600; font-size: 12px; color: var(--muted); margin: 14px 0 6px; }
+    .inline { display: flex; gap: 8px; }
+    #key { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--edge);
+      background: rgba(255,255,255,.6); font: inherit; color: var(--ink); }
+    button, .pick {
+      border: 0; border-radius: 999px; padding: 9px 18px; font: 600 14px/1.2 "Segoe UI", system-ui, sans-serif; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      box-shadow: 0 4px 14px rgba(106,92,255,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    :focus-visible, .file:focus-within { outline: 2px solid var(--a1); outline-offset: 2px; }
+    .help { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--a1); text-decoration: none; }
+    .file { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; cursor: pointer;
+      border: 1.5px dashed rgba(106,92,255,.45); background: rgba(255,255,255,.45); }
+    .pick { color: var(--ink); background: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px var(--edge); }
+    #fname { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* visually hidden but still reachable by keyboard and screen readers */
+    .sr { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    fieldset { border: 0; padding: 0; margin: 0; }
+    .seg { display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.45); border: 1px solid var(--edge); }
+    .seg label { flex: 1; text-align: center; padding: 6px; border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--muted); }
+    .seg input:checked + label { background: rgba(255,255,255,.9); color: var(--ink); font-weight: 600; box-shadow: 0 2px 8px rgba(40,40,90,.12); }
+    .seg input:focus-visible + label { outline: 2px solid var(--a1); }
+    #status { margin-top: 14px; padding: 8px 12px; border-radius: 12px; font-size: 13px; }
+    #status:empty { display: none; }
+    #status.ok { background: rgba(18,164,107,.12); color: #0b7a4f; }
+    #status.err { background: rgba(224,68,91,.12); color: #b3263c; }
+    #status.info { background: rgba(106,92,255,.1); color: #3d3299; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand"><div class="logo" aria-hidden="true">CV</div><b>CV Scan</b></div>
+
+    <label class="label" for="key">Gemini API anahtarınız</label>
+    <div class="inline">
+      <input id="key" type="password" autocomplete="off" placeholder="Anahtarınızı buraya yapıştırın">
+      <button id="save">Kaydet</button>
+    </div>
+    <a class="help" href="guide/index.html" target="_blank">Anahtarınız yok mu? Ücretsiz alın →</a>
+
+    <span class="label" id="cvl">Özgeçmişiniz (PDF)</span>
+    <label class="file">
+      <input id="cv" class="sr" type="file" accept="application/pdf" aria-labelledby="cvl fname">
+      <span class="pick" aria-hidden="true">Dosya seçin</span>
+      <span id="fname">Dosya seçilmedi</span>
+    </label>
+
+    <fieldset>
+      <legend class="label">Sonuç görünümü</legend>
+      <div class="seg">
+        <input class="sr" type="radio" name="view" id="v-list" value="list"><label for="v-list">Detaylı liste</label>
+        <input class="sr" type="radio" name="view" id="v-chips" value="chips"><label for="v-chips">Kısa etiketler</label>
+      </div>
+    </fieldset>
+
+    <div id="status" role="status"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

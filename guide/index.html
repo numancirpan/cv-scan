@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Anahtarı Rehberi · CV Scan</title>
+  <style>
+    :root { --ink: #1b1f3b; --muted: #5b6080; --edge: rgba(255,255,255,.7); --a1: #6a5cff; --a2: #22b8ff; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 32px 16px 48px; color: var(--ink); font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at 10% 0%, #b9a8ff 0, transparent 40%),
+                  radial-gradient(circle at 95% 20%, #8fe3ff 0, transparent 40%),
+                  radial-gradient(circle at 50% 100%, #ffc2e2 0, transparent 45%), #e9ecff;
+      background-attachment: fixed;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    .glass { border-radius: 20px; border: 1px solid var(--edge); background: rgba(255,255,255,.55);
+      backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 8px 32px rgba(40,40,90,.15), inset 0 1px 0 rgba(255,255,255,.8); }
+    header { display: flex; align-items: center; gap: 14px; padding: 22px 24px; margin-bottom: 20px; }
+    .logo { width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #fff; font-weight: 700;
+      background: linear-gradient(135deg, var(--a1), var(--a2)); }
+    h1 { margin: 0; font-size: 22px; }
+    header p { margin: 2px 0 0; color: var(--muted); }
+    .note { padding: 14px 18px; margin-bottom: 20px; border-radius: 16px; background: rgba(18,164,107,.12); color: #0b5e3d; }
+    .step { padding: 22px 24px; margin-bottom: 18px; }
+    .step h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 17px; }
+    .num { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-size: 14px;
+      background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 3px 10px rgba(106,92,255,.35); }
+    .step p { margin: 0 0 12px; }
+    .tip { padding: 10px 14px; border-radius: 12px; background: rgba(106,92,255,.1); color: #3d3299; font-size: 14px; }
+    figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
+    figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .popup-shot { max-width: 420px; }
+    a { color: var(--a1); font-weight: 600; }
+    .warn { padding: 10px 14px; border-radius: 12px; background: rgba(224,68,91,.1); color: #8f1d31; font-size: 14px; }
+    details { padding: 14px 20px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 8px 0 0; color: #33385a; }
+    h3 { margin: 28px 4px 12px; font-size: 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="glass">
+    <div class="logo" aria-hidden="true">CV</div>
+    <div>
+      <h1>Gemini API anahtarı nasıl alınır?</h1>
+      <p>Yaklaşık 2 dakika sürer. Ücretsizdir.</p>
+    </div>
+  </header>
+
+  <div class="note">Herhangi bir Google hesabı yeterlidir. Google AI Pro aboneliğine veya kredi kartına gerek yoktur.</div>
+
+  <section class="step glass">
+    <h2><span class="num">1</span>Google AI Studio'yu açın</h2>
+    <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> adresine gidin ve Google hesabınızla giriş yapın. İlk girişte kullanım koşullarını onaylamanız istenebilir.</p>
+  </section>
+
+  <section class="step glass">
+    <h2><span class="num">2</span>"Create API key" düğmesine tıklayın</h2>
+    <p>Sayfanın sağ üst köşesindeki <b>Create API key</b> düğmesine tıklayın.</p>
+    <figure><img src="2.png" alt="Google AI Studio API Keys sayfası; sağ üstteki Create API key düğmesi kırmızı çerçeveyle işaretlenmiş."></figure>
+  </section>
+
+  <section class="step glass">
+    <h2><span class="num">3</span>Anahtarı oluşturun</h2>
+    <p>Açılan pencerede anahtara bir ad verilebilir; varsayılan ad olduğu gibi bırakılabilir. Bir proje seçtikten sonra <b>Create key</b> düğmesine tıklayın.</p>
+    <p class="tip">Proje listesinde <b>No Cloud Projects Available</b> yazıyorsa bu yazıya tıklayın, ardından <b>Create project</b> seçeneğini seçin. Projeye bir ad verilerek proje oluşturulur; ardından bu proje seçilerek devam edilir.</p>
+    <figure><img src="3.png" alt="Create a new key penceresi; anahtar adı, proje seçimi ve kırmızı çerçeveyle işaretlenmiş Create key düğmesi."></figure>
+  </section>
+
+  <section class="step glass">
+    <h2><span class="num">4</span>Anahtarı kopyalayın</h2>
+    <p>Anahtarınız oluşturulduğunda <b>Copy key</b> düğmesine tıklayın. Anahtar panoya kopyalanır.</p>
+    <figure>
+      <img src="4.png" alt="API key details penceresi; anahtar, proje adı ve proje numarası gizlenmiş, Copy key düğmesi kırmızı çerçeveyle işaretlenmiş.">
+      <figcaption>Görseldeki anahtar ve proje bilgileri gizlilik nedeniyle kapatılmıştır.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step glass">
+    <h2><span class="num">5</span>Eklentiye yapıştırıp kaydedin</h2>
+    <p>Tarayıcının sağ üstündeki CV Scan simgesine tıklayın. Anahtarı <b>Gemini API anahtarınız</b> kutusuna yapıştırın (Ctrl+V) ve <b>Kaydet</b> düğmesine basın. "Anahtarınız doğrulandı ve kaydedildi." mesajı görüldüğünde işlem tamamlanmıştır.</p>
+    <figure class="popup-shot"><img src="5.png" alt="CV Scan eklenti penceresi; anahtar kutusu dolu ve Kaydet düğmesi kırmızı çerçeveyle işaretlenmiş."></figure>
+  </section>
+
+  <div class="warn">Anahtarınızı kimseyle paylaşmayın. Anahtar yalnızca bu tarayıcıda saklanır ve sadece Google'a gönderilir.</div>
+
+  <h3>Sık sorulan sorular</h3>
+  <details class="glass">
+    <summary>Ücret ödemem gerekir mi?</summary>
+    <p>Hayır. Gemini API'nin ücretsiz kullanım kotası kişisel kullanım için genellikle yeterlidir. Kota dolduğunda eklenti sizi uyarır; bir süre sonra tekrar deneyebilirsiniz.</p>
+  </details>
+  <details class="glass">
+    <summary>Özgeçmişim nereye gönderiliyor?</summary>
+    <p>Özgeçmişiniz ve incelenen ilanlar yalnızca Google'ın Gemini servisine gönderilir. Ücretsiz kullanımda Google, gönderilen verileri ürünlerini geliştirmek için kullanabilir.</p>
+  </details>
+  <details class="glass">
+    <summary>"API anahtarı geçersiz" uyarısı alıyorum.</summary>
+    <p>Anahtarı elle yazmak yerine 4. adımdaki <b>Copy key</b> düğmesiyle kopyalayıp yeniden yapıştırın. Başında veya sonunda fazladan karakter olmamalıdır.</p>
+  </details>
+</main>
+</body>
+</html>
