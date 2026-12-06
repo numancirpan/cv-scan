@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 // kind: ok | err | info — picks the status badge color
 const say = (msg, kind = 'err') => { $('status').textContent = msg; $('status').className = kind; };
 
-const READY = "Özgeçmişiniz hazır. LinkedIn'de bir ilan açarak analizi başlatabilirsiniz.";
+const READY = "Özgeçmişiniz hazır. Bir iş ilanı açarak analizi başlatabilirsiniz.";
 const { apiKey, cvProfile, view = 'list' } = await chrome.storage.local.get(['apiKey', 'cvProfile', 'view']);
 $('key').value = apiKey || '';
 $(`v-${view}`).checked = true;
@@ -14,6 +14,20 @@ else say(apiKey ? 'Lütfen özgeçmişinizi yükleyin.' : 'Başlamak için lütf
 for (const r of document.querySelectorAll('input[name=view]')) {
   r.onchange = () => chrome.storage.local.set({ view: r.value });
 }
+
+$('here').onclick = async () => {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    // activeTab: opening the popup grants access to this one tab, so no site list is needed
+    const target = { tabId: tab.id };
+    const [{ result: loaded }] = await chrome.scripting.executeScript({ target, func: () => !!window.cvScanRun });
+    if (!loaded) await chrome.scripting.executeScript({ target, files: ['content.js'] });
+    await chrome.scripting.executeScript({ target, func: () => window.cvScanRun() });
+    window.close();
+  } catch {
+    say('Bu sayfada değerlendirme yapılamıyor. Lütfen bir iş ilanı sayfasında tekrar deneyin.');
+  }
+};
 
 $('save').onclick = async () => {
   const key = $('key').value.trim();

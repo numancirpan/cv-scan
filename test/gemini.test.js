@@ -112,3 +112,8 @@ test('askFollowUp sends cv, job, analysis, history and the question; returns the
     assert.ok(ok.last.init.body.includes(s), `${s} missing from request`);
   }
 });
+
+test('callGemini rejects a cut-off answer instead of returning it as complete', async () => {
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: 'yarım' }] } }] }) });
+  await assert.rejects(callGemini('k', []), { message: "Gemini'nin yanıtı yarıda kesildi. Lütfen tekrar deneyin." });
+});

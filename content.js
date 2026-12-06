@@ -1,4 +1,5 @@
-// LinkedIn is a single-page app: one floating button, job text read at click time.
+// One floating button, job text read at click time. Loaded by the manifest on known job sites,
+// or injected by the popup's "evaluate this page" button anywhere else.
 const host = document.createElement('div');
 host.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:2147483647';
 const root = host.attachShadow({ mode: 'open' });
@@ -60,12 +61,15 @@ const el = (tag, text) => Object.assign(document.createElement(tag), { textConte
 let shownFor = location.href; // the job page the panel's result belongs to
 // the open job's follow-up conversation { jobText, analysis, history: [{ q, a }] }; never stored, gone with the panel
 let convo = null;
+const JOB_PAGE = /linkedin\.com\/jobs|kariyer\.net\/is-ilani\/|eleman\.net\/is-ilani\/|secretcv\.com\/.+-is-ilanlari-\d+|yenibiris\.com\/.*ilan/;
 const toggle = () => {
-  host.hidden = !location.pathname.startsWith('/jobs');
+  host.hidden = !(window.cvScanManual || JOB_PAGE.test(location.host + location.pathname));
   if (location.href !== shownFor) { $('panel').style.display = 'none'; $('tip').style.display = 'none'; convo = null; }
 };
 toggle();
 setInterval(toggle, 1000);
+// the popup's button starts the analysis directly; the flag keeps the button (and panel) visible on unknown sites
+window.cvScanRun = () => { window.cvScanManual = true; toggle(); $('go').click(); };
 
 function show(...nodes) {
   shownFor = location.href;

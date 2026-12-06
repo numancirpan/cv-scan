@@ -51,7 +51,10 @@ export async function callGemini(apiKey, parts, schema, retryDelayMs = 2000) {
   // quota flag lets the popup tell "right key, no quota left" apart from a bad key
   if (res.status === 429) throw Object.assign(new Error('Gemini kullanım kotanız doldu. Lütfen biraz sonra tekrar deneyin.'), { quota: true });
   if (!res.ok) throw new Error(`Gemini'ye ulaşılamadı (hata ${res.status}).`);
-  const text = (await res.json()).candidates?.[0]?.content?.parts?.[0]?.text;
+  const cand = (await res.json()).candidates?.[0];
+  // a cut-off answer would be saved or shown as if complete (e.g. a half CV profile)
+  if (cand?.finishReason === 'MAX_TOKENS') throw new Error("Gemini'nin yanıtı yarıda kesildi. Lütfen tekrar deneyin.");
+  const text = cand?.content?.parts?.[0]?.text;
   if (typeof text !== 'string') throw new Error("Gemini'nin yanıtı okunamadı. Lütfen tekrar deneyin.");
   return text;
 }

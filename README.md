@@ -2,7 +2,7 @@
 
 # CV Scan
 
-LinkedIn iş ilanlarını özgeçmişinizle karşılaştıran bir Chrome eklentisi. Bir ilanda tek tıkla uyum puanını, karşılanan ve eksik kalan şartları görebilir, değerlendirme hakkında sorular sorabilirsiniz.
+İş ilanlarını özgeçmişinizle karşılaştıran bir Chrome eklentisi. Bir ilanda tek tıkla uyum puanını, karşılanan ve eksik kalan şartları görebilir, değerlendirme hakkında sorular sorabilirsiniz.
 
 Yapay zekâ olarak Google Gemini kullanılır. Her kullanıcı kendi ücretsiz Gemini API anahtarını girer; eklentinin bir sunucusu yoktur.
 
@@ -12,7 +12,8 @@ Yapay zekâ olarak Google Gemini kullanılır. Her kullanıcı kendi ücretsiz G
 - **Karşılanan ve eksik kalan şartlar:** her madde için özgeçmişinizdeki kanıta dayanan açıklama
 - **İki görünüm:** detaylı liste veya üzerine gelince açıklaması görünen kısa etiketler
 - **Soru-cevap:** değerlendirmenin altında, ilanla ilgili sorular sorulabilir (ör. "Eksiklerimi nasıl kapatabilirim?")
-- **Her dilde çalışır:** LinkedIn arayüzü Türkçe, İngilizce veya başka bir dilde olabilir
+- **Her sitede çalışır:** LinkedIn, Kariyer.net, Secretcv, Yenibiris ve Eleman.net ilanlarında düğme kendiliğinden belirir; diğer sitelerde eklenti penceresindeki **✦ Bu sayfadaki ilanı değerlendir** düğmesi kullanılabilir
+- **Her dilde çalışır:** ilan ve site arayüzü Türkçe, İngilizce veya başka bir dilde olabilir
 - **Gizlilik:** API anahtarı ve özgeçmiş profili yalnızca tarayıcınızda saklanır
 
 ## Kurulum
@@ -31,7 +32,7 @@ Yayınlandığında bağlantı buraya eklenecektir.
 1. Eklenti simgesine tıklayın.
 2. Gemini API anahtarınızı yapıştırıp **Kaydet**'e basın. Anahtarınız yoksa penceredeki **"Anahtarınız yok mu? Ücretsiz alın →"** bağlantısı, ekran görüntülü bir rehber açar. Herhangi bir Google hesabı yeterlidir.
 3. Özgeçmişinizi (PDF, en fazla 10 MB) yükleyin.
-4. LinkedIn'de bir iş ilanı açın ve sağ alttaki **✦ Bu ilana uygun muyum?** düğmesine basın.
+4. Bir iş ilanı açın ve sağ alttaki **✦ Bu ilana uygun muyum?** düğmesine basın. Düğme görünmüyorsa eklenti simgesine tıklayıp **✦ Bu sayfadaki ilanı değerlendir**'e basın; analiz doğrudan başlar.
 
 İlan metni otomatik bulunamazsa, ilan açıklamasını fareyle seçip düğmeye tekrar basabilirsiniz.
 
@@ -52,7 +53,7 @@ Derleme adımı ve npm bağımlılığı yoktur; düz JavaScript (Manifest V3).
 | `manifest.json` | Eklenti tanımı ve izinler |
 | `gemini.js` | Tüm Gemini çağrıları: CV'yi profile çevirme, ilan analizi, soru-cevap, hata mesajları |
 | `background.js` | Service worker; sayfadan gelen istekleri Gemini'ye iletir |
-| `content.js` | LinkedIn'deki düğme, sonuç paneli ve soru-cevap bölümü |
+| `content.js` | İlan sayfasındaki düğme, sonuç paneli ve soru-cevap bölümü |
 | `popup.html`, `popup.js` | Ayarlar penceresi (API anahtarı, özgeçmiş, görünüm) |
 | `guide/` | API anahtarı rehberi |
 | `test/` | `gemini.js` testleri |
@@ -80,12 +81,13 @@ powershell -ExecutionPolicy Bypass -File package.ps1
    - İzin gerekçeleri:
      - `storage`: API anahtarı, özgeçmiş profili ve görünüm tercihini tarayıcıda saklamak için
      - `generativelanguage.googleapis.com`: Gemini API'ye istek göndermek için
-     - `linkedin.com` içerik betiği: ilan sayfasına analiz düğmesini ve sonuç panelini eklemek için
+     - `activeTab` ve `scripting`: kullanıcı eklenti penceresindeki düğmeye bastığında, yalnızca o sekmedeki ilan sayfasına analiz düğmesini eklemek için
+     - `linkedin.com`, `kariyer.net`, `secretcv.com`, `yenibiris.com`, `eleman.net` içerik betiği: bu iş ilanı sitelerinde analiz düğmesini ilan sayfasında kendiliğinden göstermek için (LinkedIn sayfa yenilemeden gezindiği için betik sitenin tamamında yüklenir, düğme yalnızca ilan sayfasında görünür)
    - Veri kullanımı: "Kişisel iletişim bilgileri / kullanıcı tarafından oluşturulan içerik (özgeçmiş)" işaretlenmeli; verilerin satılmadığı ve yalnızca eklentinin temel işlevi için kullanıldığı belirtilmelidir.
 5. İncelemeye gönderin. İnceleme genellikle birkaç gün sürer.
 
 ## Bilinen sınırlamalar
 
-- LinkedIn sayfa yapısını değiştirirse ilan metni otomatik bulunamayabilir; bu durumda metni seçerek kullanmaya devam edilebilir.
+- Siteler sayfa yapısını değiştirirse ilan metni otomatik bulunamayabilir; bu durumda metni seçerek kullanmaya devam edilebilir.
 - Ücretsiz Gemini kotası dolduğunda bir süre beklemek gerekir.
 - Model olarak `gemini-flash-lite-latest` kullanılır; tam Flash modeli ücretsiz katmanda sık sık yoğunluk hatası verdiği için tercih edilmiştir.

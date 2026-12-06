@@ -2,7 +2,7 @@
 
 Son güncelleme: 3 Aralık 2026
 
-CV Scan, LinkedIn iş ilanlarını özgeçmişinizle karşılaştıran bir Chrome eklentisidir. Bu sayfada hangi verilerin işlendiği, nerede saklandığı ve kimlerle paylaşıldığı açıklanmaktadır.
+CV Scan, iş ilanlarını özgeçmişinizle karşılaştıran bir Chrome eklentisidir. Bu sayfada hangi verilerin işlendiği, nerede saklandığı ve kimlerle paylaşıldığı açıklanmaktadır.
 
 ## Toplanan ve işlenen veriler
 
@@ -24,7 +24,7 @@ Gemini API'nin ücretsiz kullanımında Google, gönderilen verileri ürünlerin
 
 - Analitik, izleme veya reklam araçları kullanılmaz.
 - Veriler satılmaz ve üçüncü taraflara aktarılmaz.
-- LinkedIn sayfası yalnızca siz düğmeye bastığınızda okunur. Normalde yalnızca ilan açıklaması gönderilir; ilan bölümü tanınamazsa (ör. desteklenmeyen bir arayüz dilinde) sayfanın ana bölümünün metni gönderilir ve bu metin sayfada görünen başka bilgileri (ör. önerilen kişilerin adları) içerebilir. Mesajlarınız ve bağlantı listeniz okunmaz.
+- İlan sayfası yalnızca siz düğmeye bastığınızda okunur. Normalde yalnızca ilan açıklaması gönderilir; ilan bölümü tanınamazsa (ör. desteklenmeyen bir arayüz dilinde) sayfanın ana bölümünün metni gönderilir ve bu metin sayfada görünen başka bilgileri (ör. önerilen kişilerin adları) içerebilir. Mesajlarınız ve bağlantı listeniz okunmaz.
 
 ## Verilerin silinmesi
 
