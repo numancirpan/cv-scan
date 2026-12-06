@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const say = (msg, kind = 'err') => { $('status').textContent = msg; $('status').className = kind; };
 
 const READY = "Özgeçmişiniz hazır. Bir iş ilanı açarak analizi başlatabilirsiniz.";
-const { apiKey, cvProfile, view = 'list' } = await chrome.storage.local.get(['apiKey', 'cvProfile', 'view']);
+const { apiKey, cvProfile, view = 'list', tourStep = 0 } = await chrome.storage.local.get(['apiKey', 'cvProfile', 'view', 'tourStep']);
 $('key').value = apiKey || '';
 $(`v-${view}`).checked = true;
 if (cvProfile) say(READY, 'ok');
@@ -14,6 +14,41 @@ else say(apiKey ? 'Lütfen özgeçmişinizi yükleyin.' : 'Başlamak için lütf
 for (const r of document.querySelectorAll('input[name=view]')) {
   r.onchange = () => chrome.storage.local.set({ view: r.value });
 }
+
+// first-run tour; the step is saved because following step 1's link closes the popup
+const TOUR = [
+  ['.help', 'Önce ücretsiz bir Gemini API anahtarı alınmalıdır. Lütfen bu bağlantıdaki adım adım rehberi izleyin.'],
+  ['.inline', 'Anahtarınızı buraya yapıştırıp "Kaydet"e basın; anahtar otomatik olarak doğrulanır.'],
+  ['.file', 'Özgeçmişiniz (PDF) bir kez yüklenir ve yalnızca tarayıcınızda saklanır.'],
+  ['#here', 'LinkedIn, Kariyer.net gibi sitelerde ilan açıldığında sağ altta düğme kendiliğinden belirir. Diğer sitelerde lütfen bu düğmeyi kullanın.'],
+];
+let step = 0;
+function showStep(n) {
+  step = n;
+  chrome.storage.local.set({ tourStep: n });
+  if (n >= TOUR.length) { $('tour').hidden = true; return; }
+  $('tour').hidden = false;
+  const [sel, text] = TOUR[n];
+  const r = document.querySelector(sel).getBoundingClientRect();
+  Object.assign($('spot').style, { left: `${r.left - 4}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` });
+  $('tstep').textContent = `${n + 1} / ${TOUR.length}`;
+  $('ttext').textContent = text;
+  $('tback').hidden = !n;
+  $('tnext').textContent = n === TOUR.length - 1 ? 'Başlayalım' : 'İleri →';
+  const tip = $('ttip');
+  const above = r.top > innerHeight / 2; // keep the bubble inside the small popup
+  tip.className = above ? 'above' : 'below';
+  tip.style.top = `${above ? r.top - 16 - tip.offsetHeight : r.bottom + 16}px`;
+  // arrow points at the element's center; the tip starts 10px from the left edge
+  tip.style.setProperty('--ax', `${Math.min(Math.max(r.left + r.width / 2 - 18, 12), tip.offsetWidth - 28)}px`);
+  $('tnext').focus();
+}
+$('tnext').onclick = () => showStep(step + 1);
+$('tback').onclick = () => showStep(step - 1);
+$('tskip').onclick = () => showStep(TOUR.length);
+$('howto').onclick = () => showStep(0);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('tour').hidden) showStep(TOUR.length); });
+if (tourStep < TOUR.length) showStep(tourStep);
 
 $('here').onclick = async () => {
   try {

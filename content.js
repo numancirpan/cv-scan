@@ -45,6 +45,9 @@ root.innerHTML = `<style>
   .ask button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; cursor: pointer; color: #fff; font-size: 13px;
     background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 2px 8px rgba(106,92,255,.35); }
   .ask button:disabled { opacity: .5; cursor: wait; }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .quick button { border: 1px solid rgba(106,92,255,.3); border-radius: 999px; padding: 5px 10px; cursor: pointer; color: #2a2170;
+    font: 12.5px "Segoe UI", system-ui, sans-serif; background: linear-gradient(135deg, rgba(106,92,255,.12), rgba(34,184,255,.12)); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #tip { position: fixed; display: none; max-width: 260px; padding: 8px 12px; border-radius: 12px; pointer-events: none;
     font: 12.5px/1.4 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: rgba(255,255,255,.95); }
@@ -192,7 +195,17 @@ function askBox() {
       if (convo === mine) input.focus(); // disabling the focused button dropped focus to the page
     }
   };
-  return [el('h3', 'Sorularınız'), thread, form];
+  // ready-made questions go through the same submit path as typed ones
+  const quick = document.createElement('div');
+  quick.className = 'quick';
+  for (const [label, q] of [['✦ Ön yazı hazırla', 'Bu ilan için kısa bir ön yazı hazırlar mısınız?'],
+    ['✦ Özgeçmişimi nasıl uyarlarım?', 'Özgeçmişimi bu ilana göre nasıl uyarlayabilirim?']]) {
+    const b = el('button', label);
+    b.type = 'button';
+    b.onclick = () => { if (!send.disabled) { input.value = q; form.requestSubmit(); } };
+    quick.append(b);
+  }
+  return [el('h3', 'Sorularınız'), thread, quick, form];
 }
 
 // no "İş": JS case-insensitive matching can't pair Turkish İ with i

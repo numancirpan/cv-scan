@@ -51,6 +51,20 @@
     #status.ok { background: rgba(18,164,107,.12); color: #0b7a4f; }
     #status.err { background: rgba(224,68,91,.12); color: #b3263c; }
     #status.info { background: rgba(106,92,255,.1); color: #3d3299; }
+    .linkbtn { display: block; margin: 2px auto 0; padding: 2px 6px; background: none; box-shadow: none; color: #3d3299; font: 12px "Segoe UI", system-ui, sans-serif; }
+    .linkbtn:hover { text-decoration: underline; }
+    /* first-run tour: the spot's huge shadow dims everything but the highlighted element; clicks pass through to it */
+    #tour { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+    #spot { position: absolute; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(20,20,50,.55); }
+    #ttip { position: absolute; left: 10px; right: 10px; padding: 12px 14px; border-radius: 14px; pointer-events: auto; font-size: 13px;
+      background: rgba(255,255,255,.96); box-shadow: 0 8px 32px rgba(40,40,90,.3); }
+    #ttip::before { content: ''; position: absolute; left: var(--ax, 24px); border: 8px solid transparent; }
+    #ttip.below::before { top: -16px; border-bottom-color: rgba(255,255,255,.96); }
+    #ttip.above::before { bottom: -16px; border-top-color: rgba(255,255,255,.96); }
+    #ttip p { margin: 4px 0 10px; }
+    .tbtns { display: flex; gap: 6px; justify-content: flex-end; }
+    .tbtns button { padding: 6px 12px; font-size: 13px; }
+    .tbtns .ghost { color: var(--ink); background: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px rgba(106,92,255,.3); }
   </style>
 </head>
 <body>
@@ -82,7 +96,15 @@
     <div id="status" role="status"></div>
     <button id="here" class="wide">✦ Bu sayfadaki ilanı değerlendir</button>
   </div>
+  <button id="howto" class="linkbtn">Nasıl kullanılır?</button>
   <a class="feedback" href="https://forms.gle/B9qwA1Su6qbrGZwH7" target="_blank" rel="noopener">Sorun mu yaşıyorsunuz? Geri bildirim gönderin →</a>
+  <div id="tour" hidden>
+    <div id="spot"></div>
+    <div id="ttip" role="dialog" aria-labelledby="tstep" aria-describedby="ttext">
+      <b id="tstep"></b><p id="ttext"></p>
+      <div class="tbtns"><button id="tback" class="ghost">Geri</button><button id="tskip" class="ghost">Atla</button><button id="tnext"></button></div>
+    </div>
+  </div>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

@@ -11,7 +11,8 @@ Yapay zekâ olarak Google Gemini kullanılır. Her kullanıcı kendi ücretsiz G
 - **Uyum puanı:** 0-100 arası puan ve "Güçlü / Orta düzey / Düşük uyum" etiketi
 - **Karşılanan ve eksik kalan şartlar:** her madde için özgeçmişinizdeki kanıta dayanan açıklama
 - **İki görünüm:** detaylı liste veya üzerine gelince açıklaması görünen kısa etiketler
-- **Soru-cevap:** değerlendirmenin altında, ilanla ilgili sorular sorulabilir (ör. "Eksiklerimi nasıl kapatabilirim?")
+- **Soru-cevap:** değerlendirmenin altında, ilanla ilgili sorular sorulabilir (ör. "Eksiklerimi nasıl kapatabilirim?"); **Ön yazı hazırla** ve **Özgeçmişimi nasıl uyarlarım?** tek tıkla sorulabilir
+- **İlk kurulum rehberi:** eklenti penceresi ilk açıldığında adımlar işaretlenerek gösterilir; **Nasıl kullanılır?** bağlantısıyla tekrar açılabilir
 - **Her sitede çalışır:** LinkedIn, Kariyer.net, Secretcv, Yenibiris ve Eleman.net ilanlarında düğme kendiliğinden belirir; diğer sitelerde eklenti penceresindeki **✦ Bu sayfadaki ilanı değerlendir** düğmesi kullanılabilir
 - **Her dilde çalışır:** ilan ve site arayüzü Türkçe, İngilizce veya başka bir dilde olabilir
 - **Gizlilik:** API anahtarı ve özgeçmiş profili yalnızca tarayıcınızda saklanır
